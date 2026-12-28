@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b2433" />
+  <title>ثلاثية حديقة النور — مغامرة التربية الإسلامية للأطفال</title>
+  <meta name="description" content="ثلاثية حديقة النور: لعبة مغامرات ثلاثية الأبعاد ممتعة للأطفال (+7 سنوات) لتعلم التربية الإسلامية: القرآن والعقيدة، الوضوء والصلاة، قصص الأنبياء والسيرة، والأخلاق والأذكار." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1.1" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Starry Islamic Sky Backdrop -->
+    <canvas id="bg-stars-canvas" class="bg-stars-canvas" aria-hidden="true"></canvas>
+
+    <!-- Live Achievement / Unlock Ribbon -->
+    <div id="achievement-banner" class="achievement-banner" aria-live="polite"></div>
+
+    <!-- ==================== UNIFIED TOP NAVIGATION BAR ==================== -->
+    <header id="app-topbar" class="app-topbar" role="banner">
+      <div class="topbar-inner">
+        <button type="button" class="topbar-brand" id="btn-nav-brand" title="الشاشة الرئيسية">
+          <span class="brand-emblem" aria-hidden="true">🌙</span>
+          <span class="brand-name">ثلاثية حديقة النور</span>
+        </button>
+
+        <nav class="topbar-nav" aria-label="التنقل الرئيسي">
+          <button type="button" class="topbar-tab active" data-nav="title" id="btn-nav-home">
+            <span aria-hidden="true">🏠</span><span>الرئيسية</span>
+          </button>
+          <button type="button" class="topbar-tab" data-nav="trilogy" id="btn-nav-trilogy">
+            <span aria-hidden="true">📚</span><span>الكتب الثلاثة</span>
+          </button>
+          <button type="button" class="topbar-tab" data-nav="map" id="btn-nav-map">
+            <span aria-hidden="true">🗺️</span><span>خريطة الرحلة</span>
+          </button>
+          <button type="button" class="topbar-tab" data-nav="journal" id="btn-nav-journal">
+            <span aria-hidden="true">📜</span><span>دفتر النور</span>
+          </button>
+          <button type="button" class="topbar-tab" data-nav="quiz" id="btn-nav-quiz">
+            <span aria-hidden="true">🎯</span><span>تحدي الحكمة</span>
+          </button>
+        </nav>
+
+        <div class="topbar-tools">
+          <button type="button" class="icon-pill" id="btn-nav-parents" title="للآباء والمعلّمين" aria-label="للآباء والمعلّمين">👨‍👩‍👧</button>
+          <button type="button" class="icon-pill" id="btn-nav-help" title="كيف ألعب؟" aria-label="كيف ألعب؟">🧭</button>
+          <button type="button" class="icon-pill" id="btn-title-fs" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button>
+          <button type="button" class="icon-pill" id="btn-title-audio" title="الصوت والموسيقى" aria-label="تبديل الصوت">🔊</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: TITLE DASHBOARD ==================== -->
+    <section id="screen-title" class="screen screen-active" aria-label="الشاشة الرئيسية">
+      <div class="page-container title-dashboard">
+        <!-- Right Column: Identity, Welcome, Actions, Daily Ayah/Hadith -->
+        <div class="title-brand-panel islamic-frame">
+          <div class="brand-top-block">
+            <div class="trilogy-ribbon">✨ مغامرة التربية الإسلامية ثلاثية الأبعاد للأطفال (+7 سنوات) ✨</div>
+            <div class="brand-hero-row">
+              <div class="crescent-emblem" aria-hidden="true" id="title-emblem-slot"></div>
+              <div class="brand-titles">
+                <p class="bismillah-banner">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <h1 class="game-title">ثلاثية حديقة النور</h1>
+              </div>
+            </div>
+            <p class="game-subtitle">
+              3 كتب مشوّقة و18 مغامرة تفاعلية ثلاثية الأبعاد تجمع <strong>القرآن والعقيدة</strong>، <strong>الوضوء والصلاة والأنبياء</strong>، و<strong>الأخلاق والأذكار</strong> برفقة «هدهد النور»!
+            </p>
+          </div>
+
+          <!-- Active Hero Live Welcome Strip -->
+          <div class="hero-live-banner">
+            <div class="live-avatar-frame" id="title-active-avatar"></div>
+            <div class="live-banner-text">
+              <div class="hero-name-preview" id="hero-name-preview">مرحباً يا يوسف! 🌟</div>
+              <div class="live-progress-line" id="title-progress-summary">🕌 18 مرحلة في 3 كتب • ⭐ 0/54 نجمة • 💎 0/18 لؤلؤة</div>
+            </div>
+          </div>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="title-actions">
+            <button type="button" class="btn btn-gold btn-xl full-width" id="btn-play-continue">
+              <span class="btn-icon">✨</span>
+              <span id="btn-play-label">بسم الله! ابدأ المغامرة!</span>
+            </button>
+
+            <button type="button" class="btn btn-emerald btn-lg full-width hidden" id="btn-quick-resume">
+              <span>⚡</span>
+              <span id="quick-resume-label">أكمل مرحلتك الحالية مباشرة!</span>
+            </button>
+
+            <button type="button" class="btn btn-trilogy btn-lg full-width" id="btn-open-trilogy">
+              <span>📚</span>
+              <span>مكتبة الكتب الثلاثة (التزكية • العبادات • الأخلاق)</span>
+            </button>
+
+            <div class="title-secondary-row">
+              <button type="button" class="btn btn-gold btn-sm" id="btn-open-quiz-title">
+                <span>🎯</span> <span>تحدي الحكمة</span>
+              </button>
+              <button type="button" class="btn btn-emerald btn-sm" id="btn-open-journal-title">
+                <span>📜</span> <span>دفتر النور والدليل</span>
+              </button>
+              <button type="button" class="btn btn-indigo btn-sm" id="btn-open-parents-title">
+                <span>👨‍👩‍👧</span> <span>للآباء والمعلّمين</span>
+              </button>
+              <button type="button" class="btn btn-subtle btn-sm" id="btn-how-to-play">
+                <span>🧭</span> <span>كيف ألعب؟</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Islamic Wisdom Card -->
+          <div class="daily-wisdom-card" id="daily-wisdom-card">
+            <div class="dw-top">
+              <span class="dw-label">🌙 لؤلؤة اليوم من القرآن والسنّة</span>
+              <div class="dw-actions">
+                <button type="button" class="dw-btn" id="btn-wisdom-speak" title="استمع صوتياً" aria-label="استمع">🔊</button>
+                <button type="button" class="dw-btn" id="btn-wisdom-next" title="لؤلؤة أخرى" aria-label="لؤلؤة أخرى">🔄</button>
+              </div>
+            </div>
+            <p class="dw-quote" id="daily-wisdom-text"></p>
+            <p class="dw-meaning" id="daily-wisdom-meaning"></p>
+            <small class="dw-source" id="daily-wisdom-source"></small>
+          </div>
+
+          <div class="title-footer-badges">
+            <span class="pill-badge">📖 التزكية والقرآن</span>
+            <span class="pill-badge">🕌 الوضوء والصلاة</span>
+            <span class="pill-badge">✨ السيرة والأنبياء</span>
+            <span class="pill-badge">💛 الأخلاق والأذكار</span>
+          </div>
+        </div>
+
+        <!-- Left Column: Live 3D Hero Customizer Studio -->
+        <div class="title-studio-panel islamic-frame">
+          <h2 class="picker-label">اختر شخصية البطل واكتب اسمك:</h2>
+
+          <!-- Interactive 360° 3D Hero Showcase -->
+          <div class="title-hero-3d-wrap" id="title-hero-3d-wrap">
+            <canvas id="title-hero-3d-canvas" width="280" height="215" aria-label="معاينة البطل ثلاثية الأبعاد"></canvas>
+            <span class="title-hero-3d-status" id="title-hero-3d-status">✨ اسحب للتدوير 360° • انقر للتحية 👋</span>
+          </div>
+
+          <div class="hero-options">
+            <button type="button" class="hero-card selected" data-hero="youssef" id="btn-hero-youssef">
+              <div class="hero-avatar-slot" id="title-avatar-youssef"></div>
+              <div class="hero-info">
+                <strong>المستكشف الشجاع</strong>
+                <span>بطل محبّ للعلم والإحسان والصدق</span>
+              </div>
+            </button>
+            <button type="button" class="hero-card" data-hero="amina" id="btn-hero-amina">
+              <div class="hero-avatar-slot" id="title-avatar-amina"></div>
+              <div class="hero-info">
+                <strong>المستكشفة الذكية</strong>
+                <span>بطلة شغوفة بالقرآن والحكمة</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Custom Hero Name Input + Quick Chips -->
+          <div class="hero-name-box">
+            <label for="input-hero-name" class="hero-name-label">✨ ما اسم بطل الرحلة؟</label>
+            <input
+              type="text"
+              id="input-hero-name"
+              class="hero-name-input full-width"
+              maxlength="20"
+              autocomplete="off"
+              placeholder="اكتب اسمك هنا... أو اختر من الأسفل"
+            />
+            <div class="name-presets" id="name-presets" aria-label="أسماء مقترحة سريعة">
+              <button type="button" class="name-chip" data-name="يوسف">يوسف</button>
+              <button type="button" class="name-chip" data-name="مريم">مريم</button>
+              <button type="button" class="name-chip" data-name="آدم">آدم</button>
+              <button type="button" class="name-chip" data-name="سلمى">سلمى</button>
+              <button type="button" class="name-chip" data-name="بلال">بلال</button>
+              <button type="button" class="name-chip" data-name="أمينة">أمينة</button>
+              <button type="button" class="name-chip" data-name="إلياس">إلياس</button>
+              <button type="button" class="name-chip" data-name="نور">نور</button>
+            </div>
+          </div>
+
+          <!-- Outfits Selector -->
+          <div class="outfit-section">
+            <span class="outfit-section-title">👘 اختر الزيّ التراثي للبطل:</span>
+            <div class="outfit-picker" id="outfit-picker" role="group" aria-label="اختيار الزي"></div>
+          </div>
+
+          <div class="sidekick-badge">
+            <div class="mini-avatar" id="title-avatar-hoopoe"></div>
+            <span>ويرافقك صديقك الذكي <strong>«هُدهُد النور»</strong> ليرشدك في المساجد والحدائق والألغاز! 🐦✨</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: TRILOGY BOOKSHELF ==================== -->
+    <section id="screen-trilogy" class="screen" aria-label="مكتبة ثلاثية حديقة النور">
+      <div class="page-container">
+        <div class="section-intro-bar">
+          <div>
+            <h2 class="section-heading">📚 مكتبة «ثلاثية حديقة النور»</h2>
+            <p class="trilogy-subtitle">ثلاثة كتب مترابطة تضيء حديقة المسجد العتيق بالعلم والعبادة والأخلاق الحسنة!</p>
+          </div>
+          <div class="section-intro-actions">
+            <button type="button" class="btn btn-sm btn-gold" id="btn-trilogy-map">🗺️ خريطة الرحلة</button>
+            <button type="button" class="btn btn-sm btn-emerald" id="btn-trilogy-journal">📜 دفتر النور</button>
+          </div>
+        </div>
+
+        <!-- 3 Sacred Relics Shelf -->
+        <div class="trilogy-relics-bar islamic-frame" id="trilogy-relics-bar"></div>
+
+        <!-- 3 Illustrated Book Cards -->
+        <div class="trilogy-books-grid" id="trilogy-books-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: ILLUSTRATED JOURNEY MAP ==================== -->
+    <section id="screen-map" class="screen" aria-label="خريطة رحلة حديقة النور">
+      <div class="page-container">
+        <!-- Player Stats Strip -->
+        <div class="map-status-strip islamic-frame">
+          <button type="button" class="player-chip player-chip-btn" id="btn-edit-hero-name" title="تغيير اسم البطل">
+            <span class="player-chip-avatar" id="map-hero-mini"></span>
+            <div>
+              <div class="player-chip-name"><span id="map-hero-name">يوسف</span> ✏️</div>
+              <div class="player-chip-rank" id="map-hero-rank">طالب نور صغير</div>
+            </div>
+          </button>
+
+          <div class="progress-stats">
+            <span class="stat-pill">💎 <strong id="map-pearls-count">0</strong>/18 لؤلؤة</span>
+            <span class="stat-pill">⭐ <strong id="map-stars-count">0</strong>/54 نجمة</span>
+            <span class="stat-pill">💛 <strong id="map-deeds-count">0</strong> عمل خير</span>
+            <span class="stat-pill">🏆 <strong id="map-badges-count">0</strong> وسام</span>
+          </div>
+
+          <div class="map-strip-actions">
+            <button type="button" class="btn btn-sm btn-gold" id="btn-toggle-teacher-unlock" title="افتح كل الكتب والمراحل للمعلمين والآباء">🔓 فتح كل المراحل</button>
+            <button type="button" class="btn btn-sm btn-emerald" id="btn-map-trilogy">📚 الكتب الثلاثة</button>
+          </div>
+        </div>
+
+        <!-- Book Switcher Tabs -->
+        <div class="book-tabs" id="map-book-tabs" role="tablist">
+          <button type="button" class="book-tab active" data-book="1">📖 الكتاب 1: بوابة الإيمان والقرآن</button>
+          <button type="button" class="book-tab" data-book="2">🕌 الكتاب 2: مفتاح العبادات والأنبياء</button>
+          <button type="button" class="book-tab" data-book="3">👑 الكتاب 3: تاج الأخلاق والأذكار</button>
+        </div>
+
+        <!-- 2-Column Illustrated Parchment Path + Focused Stage Preview -->
+        <div class="map-layout">
+          <div class="journey-parchment-panel islamic-frame">
+            <div class="parchment-head">
+              <div>
+                <span class="parchment-book-badge" id="map-book-badge">الكتاب الأول</span>
+                <h3 id="map-book-title">بوابة الإيمان والقرآن</h3>
+              </div>
+              <span class="parchment-progress-pill" id="map-book-progress">0 / 6 مراحل</span>
+            </div>
+            <div class="journey-path-wrap" id="journey-path-wrap"></div>
+            <div class="map-legend">
+              <span>🟡 المرحلة الحالية</span>
+              <span>🟢 مكتملة</span>
+              <span>🔒 مغلقة</span>
+            </div>
+          </div>
+
+          <aside class="stage-preview-panel islamic-frame" id="stage-preview-anchor">
+            <div class="stage-preview-card" id="stage-preview-card">
+              <div class="preview-badge-row">
+                <span class="stage-num-badge" id="preview-stage-num">المرحلة 1</span>
+                <span class="stage-stars-display" id="preview-stage-stars">☆☆☆</span>
+              </div>
+              <div class="preview-domain-pill" id="preview-domain-pill">📖 التزكية — القرآن الكريم</div>
+              <h3 class="preview-title" id="preview-stage-title">محراب البسملة وسورة الفاتحة</h3>
+              <p class="preview-place" id="preview-stage-place">🕌 المسجد العتيق — فناء المحراب</p>
+              <p class="preview-desc" id="preview-stage-desc"></p>
+
+              <div class="preview-tags">
+                <div class="preview-tag tag-lesson">
+                  <span class="tag-icon">🌙</span>
+                  <div>
+                    <small>الدرس التربوي</small>
+                    <strong id="preview-lesson-topic"></strong>
+                  </div>
+                </div>
+                <div class="preview-tag tag-game">
+                  <span class="tag-icon">🧩</span>
+                  <div>
+                    <small>التحدّي التفاعلي</small>
+                    <strong id="preview-game-topic"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-gold btn-lg full-width" id="btn-enter-stage">
+                <span>🕌</span> <span id="btn-enter-stage-text">انطلق في هذه المرحلة!</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: 3D GAMEPLAY VIEWPORT ==================== -->
+    <section id="screen-game" class="screen" aria-label="شاشة المغامرة ثلاثية الأبعاد">
+      <header class="game-hud islamic-bar">
+        <div class="hud-group hud-right">
+          <button type="button" class="btn btn-sm btn-indigo" id="btn-game-map">🗺️ الخريطة</button>
+          <div class="hud-stage-info">
+            <strong id="hud-stage-name">1. محراب البسملة وسورة الفاتحة</strong>
+            <span id="hud-stage-objective" class="hud-objective">اجمع النجوم وأشعل الفوانيس وتحدّث مع المرشد!</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <span class="hud-metric" id="hud-stars-pill" title="نجوم الاستكشاف">⭐ <strong id="hud-stars">0/3</strong></span>
+          <span class="hud-metric" id="hud-lanterns-pill" title="فوانيس النور المضيئة">🏮 <strong id="hud-lanterns">0/3</strong></span>
+          <span class="hud-metric hud-deed-pill" id="hud-deed-pill" title="عمل الخير في الساحة">💛 <strong id="hud-deed">0/1</strong></span>
+        </div>
+
+        <div class="hud-group hud-left">
+          <button type="button" class="btn btn-sm btn-gold" id="btn-quick-challenge" title="ابدأ الحوار والتحدي التفاعلي مباشرة">✨ التحدّي</button>
+          <button type="button" class="btn btn-sm btn-indigo" id="btn-camera-mode" title="تبديل زاوية الكاميرا (C)">🎥 <span id="camera-mode-label">منظور 3D</span></button>
+          <button type="button" class="btn btn-sm btn-emerald" id="btn-hoopoe-hint" title="تلميح هدهد النور (H)">🐦 تلميح</button>
+          <button type="button" class="icon-pill" id="btn-game-pause" title="استراحة وإعدادات" aria-label="استراحة">⏸️</button>
+          <button type="button" class="icon-pill" id="btn-game-fs" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button>
+          <button type="button" class="icon-pill" id="btn-game-audio" title="الصوت" aria-label="الصوت">🔊</button>
+        </div>
+      </header>
+
+      <div class="hud-progress-track" aria-hidden="true">
+        <div class="hud-progress-fill" id="hud-progress-fill" style="width:0%"></div>
+      </div>
+
+      <div class="game-stage-container">
+        <div class="canvas-wrapper islamic-frame">
+          <canvas id="game-canvas-3d" width="960" height="640"></canvas>
+          <canvas id="game-canvas-2d" width="960" height="640" style="display:none;"></canvas>
+          <div class="canvas-vignette" aria-hidden="true"></div>
+
+          <!-- Floating 3D Controls Strip -->
+          <div class="cam-orbit-strip" aria-label="التحكم في المشهد ثلاثي الأبعاد">
+            <button type="button" class="cam-orbit-btn" id="btn-cam-zoom-in" title="تقريب (+)">＋</button>
+            <button type="button" class="cam-orbit-btn" id="btn-cam-zoom-out" title="تبعيد (-)">－</button>
+            <button type="button" class="cam-orbit-btn" id="btn-cam-atmos" title="تبديل وقت اليوم (L)">🌅</button>
+            <button type="button" class="cam-orbit-btn" id="btn-cam-greet" title="إلقاء السلام (G)">👋</button>
+          </div>
+
+          <div id="stage-arrival-banner" class="stage-arrival-banner" aria-live="polite"></div>
+          <button type="button" id="action-prompt-pill" class="action-prompt-pill" aria-live="polite"></button>
+          <div id="game-toast" class="game-toast" aria-live="polite"></div>
+
+          <!-- Hoopoe Hint Bubble -->
+          <div id="hoopoe-bubble" class="hoopoe-bubble hidden">
+            <div class="hoopoe-bubble-avatar" id="hud-hoopoe-avatar"></div>
+            <div class="hoopoe-bubble-text" id="hoopoe-bubble-text"></div>
+            <button type="button" class="bubble-close" id="btn-close-bubble" aria-label="إغلاق">✕</button>
+          </div>
+        </div>
+
+        <!-- Tablet-Friendly Touch Control Deck -->
+        <div class="tablet-deck" id="tablet-deck">
+          <div class="touch-pad-wrap" id="touch-joystick" role="group" aria-label="التحكم بالاتجاهات">
+            <div class="touch-pad-ring">
+              <button type="button" class="pad-dir pad-up" data-dir="up" aria-label="أعلى">▲</button>
+              <button type="button" class="pad-dir pad-right" data-dir="right" aria-label="يمين">▶</button>
+              <button type="button" class="pad-dir pad-down" data-dir="down" aria-label="أسفل">▼</button>
+              <button type="button" class="pad-dir pad-left" data-dir="left" aria-label="يسار">◀</button>
+              <div class="joystick-knob" id="joystick-knob" aria-hidden="true">🧭</div>
+            </div>
+          </div>
+
+          <div class="deck-center-info">
+            <div class="controls-help-text">
+              📱 المس الأرضية للمشي أو اسحب عصا التحكم • ⌨️ الأسهم / WASD • Space لنور الفانوس والتفاعل
+            </div>
+            <button type="button" class="btn btn-xs btn-subtle" id="btn-swap-hands">⇄ تبديل جهة اليد</button>
+          </div>
+
+          <div class="thumb-actions-cluster">
+            <button type="button" class="btn btn-emerald thumb-mini-btn" id="btn-thumb-hint" title="تلميح هدهد">🐦<span>تلميح</span></button>
+            <button type="button" class="btn btn-indigo thumb-mini-btn" id="btn-thumb-talk" title="التحدث مع المرشد">💬<span>تحدّث</span></button>
+            <button type="button" class="btn btn-gold lantern-pulse-btn" id="btn-lantern-pulse">
+              <span class="pulse-emoji">✨🏮</span>
+              <span>نور وتفاعل!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL: STORY DIALOGUE THEATRE ==================== -->
+    <div id="overlay-dialogue" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="dialogue-box islamic-frame">
+        <div class="dialogue-portrait-wrap">
+          <div id="dialogue-portrait" class="dialogue-portrait"></div>
+          <div id="dialogue-speaker-name" class="dialogue-speaker">الجدّ عبد الرحمان</div>
+        </div>
+        <div class="dialogue-content">
+          <div class="dialogue-top-meta">
+            <span id="dialogue-badge" class="dialogue-badge">📖 حكاية النور</span>
+            <div class="dialogue-meta-btns">
+              <button type="button" class="btn btn-xs btn-emerald" id="btn-dialogue-speak" title="قراءة صوتية بالعربية">🔊 استمع</button>
+            </div>
+          </div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div class="dialogue-footer">
+            <span id="dialogue-progress" class="dialogue-progress">1 / 3</span>
+            <div class="dialogue-btns">
+              <button type="button" class="btn btn-subtle btn-sm" id="btn-dialogue-skip">تخطّي</button>
+              <button type="button" class="btn btn-gold" id="btn-dialogue-next">التالي ◀</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ISLAMIC EDUCATIONAL MINI-GAME ==================== -->
+    <div id="overlay-minigame" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="minigame-card islamic-frame">
+        <div class="minigame-header">
+          <div>
+            <span class="minigame-type-badge" id="minigame-badge">🧩 تحدّي النور</span>
+            <h3 id="minigame-title">تحدّي المرحلة</h3>
+          </div>
+          <div class="minigame-head-tools">
+            <button type="button" class="btn btn-xs btn-emerald" id="btn-minigame-speak" title="استمع للتعليمات">🔊</button>
+            <button type="button" class="icon-pill" id="btn-minigame-close" aria-label="إغلاق">✕</button>
+          </div>
+        </div>
+        <p id="minigame-instruction" class="minigame-instruction"></p>
+        <div id="minigame-body" class="minigame-body"></div>
+        <div id="minigame-feedback" class="minigame-feedback" aria-live="polite"></div>
+        <div class="minigame-footer">
+          <button type="button" class="btn btn-sm btn-emerald" id="btn-minigame-hint">🐦 اسأل هدهد النور!</button>
+          <button type="button" class="btn btn-xs btn-subtle" id="btn-minigame-skip" title="تخطي التحدي بنجمة واحدة">تحتاج مساعدة؟ تخطّى (⭐)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: STAGE COMPLETE & WISDOM CARD ==================== -->
+    <div id="overlay-victory" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <canvas id="victory-confetti-canvas" class="victory-confetti-canvas" aria-hidden="true"></canvas>
+      <div class="victory-card islamic-frame">
+        <div class="victory-burst" aria-hidden="true">✨🌙💎🌙✨</div>
+        <p class="victory-praise" id="victory-praise">بارك الله فيك يا بطل! الحمد لله!</p>
+        <h2 class="victory-title" id="victory-title">أضيئت لؤلؤة جديدة في حديقة النور!</h2>
+        <div class="victory-stars" id="victory-stars">⭐⭐⭐</div>
+
+        <div class="wisdom-cards-grid">
+          <div class="wisdom-box wisdom-pearl">
+            <div class="wisdom-box-head">
+              <h4>🌙 لؤلؤة القرآن والسنّة</h4>
+              <button type="button" class="btn btn-xs btn-emerald" id="btn-victory-speak-pearl" title="استمع للآية أو الحديث">🔊 استمع</button>
+            </div>
+            <p class="quran-verse" id="victory-pearl-ar"></p>
+            <p class="pearl-meaning" id="victory-pearl-meaning"></p>
+            <small class="pearl-source" id="victory-pearl-src"></small>
+          </div>
+
+          <div class="wisdom-box wisdom-practice">
+            <h4>🌟 كيف أعيش هذا اليوم؟</h4>
+            <p id="victory-practice-text"></p>
+            <div class="victory-dua-box">
+              <strong id="victory-dua-word"></strong>
+              <p id="victory-dua-example"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mystery-clue-box" id="victory-clue-box">
+          <h4>🔍 دليل جديد من «حارس الفانوس الخفيّ»:</h4>
+          <p id="victory-clue-text"></p>
+        </div>
+
+        <div class="victory-actions">
+          <button type="button" class="btn btn-indigo" id="btn-victory-replay">🔄 إعادة المرحلة</button>
+          <button type="button" class="btn btn-emerald" id="btn-victory-map">🗺️ خريطة الرحلة</button>
+          <button type="button" class="btn btn-gold btn-lg" id="btn-victory-next">✨ إلى المرحلة التالية!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: JOURNAL, DUA FORTRESS & VISUAL GUIDE ==================== -->
+    <div id="overlay-journal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="journal-card islamic-frame">
+        <div class="journal-header">
+          <h2>📜 دفتر النور وكنوز التربية الإسلامية</h2>
+          <button type="button" class="icon-pill" id="btn-journal-close" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="journal-stats-strip" id="journal-stats-strip"></div>
+        <div class="journal-tabs" role="tablist">
+          <button type="button" class="journal-tab active" data-jtab="pearls">🌙 لآلئ القرآن والسنّة</button>
+          <button type="button" class="journal-tab" data-jtab="adhkar">🤲 حصن الأذكار والمفاهيم</button>
+          <button type="button" class="journal-tab" data-jtab="guide">🕌 دليل الوضوء والصلاة</button>
+          <button type="button" class="journal-tab" data-jtab="clues">🔍 أدلة اللغز</button>
+          <button type="button" class="journal-tab" data-jtab="badges">🏆 الأوسمة والشهادة</button>
+          <button type="button" class="journal-tab" data-jtab="characters">🌟 الشخصيات</button>
+        </div>
+        <div id="journal-content" class="journal-content"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: WISDOM CHALLENGE QUIZ ARENA ==================== -->
+    <div id="overlay-quiz" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="quiz-card islamic-frame">
+        <div class="journal-header">
+          <h2>🎯 تحدي الحكمة — مسابقة التربية الإسلامية</h2>
+          <button type="button" class="icon-pill" id="btn-quiz-close" aria-label="إغلاق">✕</button>
+        </div>
+
+        <div class="quiz-cat-bar" id="quiz-cat-bar">
+          <button type="button" class="cat-chip active" data-qcat="all">🌟 شامل (كل المجالات)</button>
+          <button type="button" class="cat-chip" data-qcat="tazkiyah">📖 القرآن والعقيدة</button>
+          <button type="button" class="cat-chip" data-qcat="ibadah">🕌 الوضوء والصلاة</button>
+          <button type="button" class="cat-chip" data-qcat="seerah">✨ الأنبياء والسيرة</button>
+          <button type="button" class="cat-chip" data-qcat="akhlaq">💛 الأخلاق والأذكار</button>
+        </div>
+
+        <div id="quiz-play-area">
+          <div class="quiz-top-meta">
+            <span class="minigame-type-badge" id="quiz-topic-badge">📖 القرآن والعقيدة</span>
+            <div class="quiz-meta-right">
+              <span class="stat-pill" id="quiz-progress-pill">السؤال 1 / 5</span>
+              <span class="stat-pill" id="quiz-score-pill">⭐ 0</span>
+              <button type="button" class="btn btn-xs btn-emerald" id="btn-quiz-speak">🔊 استمع</button>
+            </div>
+          </div>
+
+          <div class="quiz-hoopoe-row">
+            <div class="quiz-hoopoe-avatar" id="quiz-hoopoe-avatar"></div>
+            <p class="quiz-question-text" id="quiz-question-text"></p>
+          </div>
+
+          <div class="quiz-options" id="quiz-options"></div>
+
+          <div class="quiz-fact-box hidden" id="quiz-fact-box">
+            <strong id="quiz-feedback-heading">✨ إجابة رائعة!</strong>
+            <p id="quiz-fact-text"></p>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-quiz-next">السؤال التالي ◀</button>
+          </div>
+        </div>
+
+        <div id="quiz-result-area" class="quiz-result-box hidden">
+          <div class="quiz-medal" id="quiz-result-medal">🏆</div>
+          <h3 class="victory-title" id="quiz-result-title">أحسنت يا بطل!</h3>
+          <p class="quiz-result-summary" id="quiz-result-summary"></p>
+          <div class="confirm-actions">
+            <button type="button" class="btn btn-gold btn-lg" id="btn-quiz-replay">🔄 جولة جديدة (5 أسئلة)</button>
+            <button type="button" class="btn btn-indigo btn-lg" id="btn-quiz-done">✨ العودة للمغامرة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: PAUSE & IN-GAME SETTINGS ==================== -->
+    <div id="overlay-pause" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="pause-card islamic-frame">
+        <div class="journal-header">
+          <h2>⏸️ استراحة البطل</h2>
+          <button type="button" class="icon-pill" id="btn-pause-close" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="pause-outfit-box">
+          <span class="outfit-section-title">👘 غيّر زيّ البطل ثلاثي الأبعاد مباشرة:</span>
+          <div class="outfit-picker" id="pause-outfit-picker"></div>
+        </div>
+        <div class="pause-menu-actions">
+          <button type="button" class="btn btn-gold btn-lg full-width" id="btn-pause-resume">▶️ متابعة المغامرة</button>
+          <button type="button" class="btn btn-subtle btn-lg full-width" id="btn-pause-music">🎵 الموسيقى الهادئة: مُشغّلة</button>
+          <button type="button" class="btn btn-subtle btn-lg full-width" id="btn-pause-autoread">🔊 القراءة الصوتية التلقائية: إيقاف</button>
+          <button type="button" class="btn btn-emerald btn-lg full-width" id="btn-pause-restart-stage">🔁 إعادة هذه المرحلة</button>
+          <button type="button" class="btn btn-indigo btn-lg full-width" id="btn-pause-map">🗺️ العودة إلى خريطة الرحلة</button>
+          <button type="button" class="btn btn-trilogy btn-lg full-width" id="btn-pause-trilogy">📚 مكتبة الكتب الثلاثة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: PARENTS & TEACHERS GUIDE ==================== -->
+    <div id="overlay-parents" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="parents-card islamic-frame">
+        <div class="journal-header">
+          <h2>👨‍👩‍👧 ركن الآباء والمعلّمين</h2>
+          <button type="button" class="icon-pill" id="btn-parents-close" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="parents-body">
+          <p class="parents-intro">
+            صُمّمت <strong>«ثلاثية حديقة النور»</strong> للأطفال من <strong>7 سنوات فأكثر</strong> لتجمع المتعة البصرية ثلاثية الأبعاد مع مداخل التربية الإسلامية الخمسة (التزكية، الاقتداء، الاستجابة، القسط، والحكمة) بأسلوب محبّب، وبآيات قرآنية وأحاديث صحيحة موثّقة. يُحفظ تقدّم الطفل محلياً على هذا الجهاز فقط دون أي إعلانات أو روابط خارجية.
+          </p>
+
+          <div class="parents-domains-grid">
+            <div class="p-dom"><strong>📖 التزكية</strong><small>الفاتحة، الإخلاص، أسماء الله الحسنى، أركان الإيمان والتفكّر</small></div>
+            <div class="p-dom"><strong>🕌 الاستجابة</strong><small>مختبر الوضوء، القبلة والصلوات الخمس، حركات الصلاة، رمضان والزكاة</small></div>
+            <div class="p-dom"><strong>✨ الاقتداء</strong><small>قصص الأنبياء الكرام والسيرة النبوية والهجرة والإخاء</small></div>
+            <div class="p-dom"><strong>💛 القسط والحكمة</strong><small>برّ الوالدين، الأذكار اليومية، الصدق والأمانة، الرفق بالحيوان والبيئة</small></div>
+          </div>
+
+          <div class="parents-controls">
+            <label class="toggle-row">
+              <span>🔓 <strong>وضع المعلّم والوليّ:</strong> فتح جميع الكتب الـ3 والمراحل الـ18 فوراً للشرح والاختيار الحر</span>
+              <input type="checkbox" id="chk-teacher-unlock" />
+            </label>
+            <label class="toggle-row">
+              <span>🔊 <strong>القراءة الصوتية التلقائية:</strong> قراءة الحوارات تلقائياً بصوت الجهاز العربي</span>
+              <input type="checkbox" id="chk-auto-read" />
+            </label>
+            <label class="toggle-row">
+              <span>⚡ <strong>رسوم ثلاثية الأبعاد خفيفة:</strong> للأجهزة اللوحية القديمة لتوفير البطارية</span>
+              <input type="checkbox" id="chk-low-gfx" />
+            </label>
+          </div>
+
+          <div class="parents-footer-btns">
+            <button type="button" class="btn btn-emerald" id="btn-test-voice">🔊 جرّب القراءة الصوتية العربية</button>
+            <button type="button" class="btn btn-danger-soft" id="btn-parents-reset">🗑️ مسح التقدّم والبدء من الصفر</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: HOW TO PLAY ==================== -->
+    <div id="overlay-help" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="help-card islamic-frame">
+        <div class="journal-header">
+          <h2>🧭 كيف تلعب ثلاثية حديقة النور؟</h2>
+          <button type="button" class="icon-pill" id="btn-help-close" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="help-grid" id="help-body"></div>
+        <div class="help-footer">
+          <button type="button" class="btn btn-gold btn-lg" id="btn-help-ok">فهمت جيداً! بسم الله نبدأ! ✨</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: KID-SAFE RESET CONFIRM ==================== -->
+    <div id="overlay-confirm-reset" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="confirm-card islamic-frame">
+        <div class="confirm-avatar" id="confirm-hoopoe-avatar"></div>
+        <h2 class="confirm-title">إعادة البدء من الصفر؟</h2>
+        <p class="confirm-desc">
+          سيتم مسح جميع المراحل المكتملة والنجوم واللآلئ والأوسمة لتبدأ رحلة جديدة تماماً من المرحلة الأولى!
+        </p>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-emerald btn-lg" id="btn-confirm-reset-cancel">✨ لا، احتفظ بتقدّمي</button>
+          <button type="button" class="btn btn-danger btn-lg" id="btn-confirm-reset-yes">🔄 نعم، ابدأ من الصفر</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (100% self-contained & offline-safe) -->
+  <script src="js/three.min.js?v=1.0"></script>
+  <script src="js/audio.js?v=1.0"></script>
+  <script src="js/portraits.js?v=1.0"></script>
+  <script src="js/books.js?v=1.0"></script>
+  <script src="js/mh_loader.js?v=1.0"></script>
+  <script src="js/minigames.js?v=1.0"></script>
+  <script src="js/world3d.js?v=1.0"></script>
+  <script src="js/app.js?v=1.0"></script>
+</body>
+</html>
